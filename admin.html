@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Araç Medya — Duyuru Yönetim Paneli</title>
+  <title>Oscar — Duyuru Yönetim Paneli</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -62,12 +62,10 @@
   <div class="wrap">
     <div class="card">
       <h1>🔔 Duyuru Yönetim Paneli</h1>
-      <p class="sub">Buradan yayınladığın duyuru hem indirme portalında hem de tüm kullanıcıların uygulamasında görünür.</p>
-      <p class="sub"><a href="lists-admin.html" style="color:#7dd3fc;">📡 Ortak Canlı TV M3U listelerini yönet →</a></p>
-      <p class="sub"><a href="kokpit-admin.html" style="color:#7dd3fc;">🧭 Özel Kokpit bağlantısını tüm kullanıcılara yayınla →</a></p>
+      <p class="sub">Buradan yayınladığın duyuru hem web indirme portalında hem de tüm kullanıcıların uygulamasında anında görünür.</p>
 
-      <label>GitHub Token (Yalnızca bu oturumda tarayıcıda tutulur)</label>
-      <input id="ghToken" type="password" placeholder="AracMedya-Yayin için repo yetkili token" />
+      <label>GitHub Token (Sadece tarayıcında saklanır)</label>
+      <input id="ghToken" type="password" placeholder="ghp_... (repo yetkili Personal Access Token)" />
 
       <div class="row">
         <input id="chkActive" type="checkbox" checked style="width:18px;height:18px;" />
@@ -92,8 +90,8 @@
   </div>
 
   <script>
-    const OWNER = "bkmlojfiloyonetimi-gif";
-    const REPO = "AracMedya-Yayin";
+    const OWNER = "oscar1907-fb";
+    const REPO = "OscarMedya-Yayin";
     const FILE_PATH = "duyuru.json";
 
     const tokenEl = document.getElementById("ghToken");
@@ -139,7 +137,7 @@
       try {
         showStatus("Yayınlanıyor...", false);
         const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-        const getRes = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
+        const getRes = await fetch(apiUrl, { headers: { Authorization: "token " + token } });
         let sha = undefined;
         if (getRes.ok) {
           const meta = await getRes.json();
@@ -150,7 +148,7 @@
         const putRes = await fetch(apiUrl, {
           method: "PUT",
           headers: {
-            Authorization: "Bearer " + token,
+            Authorization: "token " + token,
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
