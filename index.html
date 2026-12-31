@@ -1136,12 +1136,12 @@
           <div class="card-3d step-card" title="1. adım: Play Store Gmail kaydı">
             <div class="step-num">1</div>
             <h3>Deneme / Test Erişimi İsteyin</h3>
-            <p>Aşağıdaki formdan <strong>Google Play Store’da kullandığınız Gmail adresini</strong> hazırlayıp WhatsApp grubumuz veya Telegram kanalımız üzerinden iletin.</p>
+            <p>Aşağıdaki formdan <strong>Google Play Store’da kullandığınız Gmail adresini</strong> gönderin; talebiniz sisteme kaydedilip onay sırasına alınır.</p>
           </div>
           <div class="card-3d step-card" title="2. adım: Google Play üzerinden indirme">
             <div class="step-num">2</div>
             <h3>Google Play’den İndirin</h3>
-            <p>Davet bağlantısını telefonunuzda test Gmail hesabınız seçiliyken açın ve <strong>Oscar</strong> uygulamasını doğrudan Play Store’dan yükleyin.</p>
+            <p>Onay sonrası e-postanıza gelen davet bağlantısını telefonunuzda test Gmail hesabınız seçiliyken açın ve <strong>Oscar</strong> uygulamasını Play Store’dan yükleyin.</p>
           </div>
           <div class="card-3d step-card" title="3. adım: Android Auto bağlantısı">
             <div class="step-num">3</div>
@@ -1227,7 +1227,7 @@
         <div class="section-head">
           <span class="section-kicker">Self-Servis İşlemler</span>
           <h2>Deneme Talebi, Cihaz Değiştirme ve Anahtar Kurtarma</h2>
-          <p class="lead">Bilgilerinizi doldurup tek tıkla düzenli talep oluşturun; oluşturulan metni kopyalayıp <strong>WhatsApp grubumuz</strong> veya <strong>Telegram</strong> üzerinden paylaşabilirsiniz.</p>
+          <p class="lead">Bilgilerinizi doldurup tek tıkla deneme talebi gönderin; onaylandığında Google Play bağlantısı otomatik e-posta olarak iletilir. Dilerseniz metni kopyalayıp <strong>WhatsApp grubumuz</strong> veya <strong>Telegram</strong> üzerinden de paylaşabilirsiniz.</p>
         </div>
 
         <div class="card-3d portal-card">
@@ -1239,6 +1239,7 @@
 
           <!-- TAB 1: DENEME TALEBİ -->
           <form class="form-panel active" id="formTrial" novalidate>
+            <input type="text" id="trialWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
             <div class="form-grid">
               <div class="field">
                 <label for="trialEmail">Google Play Gmail Adresiniz *</label>
@@ -1276,7 +1277,7 @@
               </div>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" title="Deneme talebini hazırla">✅ Deneme Talebi Oluştur</button>
+              <button type="submit" class="btn btn-primary" title="Deneme talebini gönder">✅ Deneme Talebi Oluştur</button>
               <button type="button" class="btn btn-secondary" id="btnCheckTrialStatus" title="Mevcut başvuru durumunu sorgula">🔎 Durum Sorgula</button>
             </div>
             <div class="result-box" id="resTrial"></div>
@@ -1461,8 +1462,6 @@
 
       // =========================================================
       // YAYIN VE KANAL BAĞLANTILARI
-      // (Google Play test linkin veya ayrı bir başvuru API URL'si
-      //  hazır olduğunda ilgili boş tırnağa ekleyebilirsin.)
       // =========================================================
       var SITE_CONFIG = {
         appNameFallback: "Oscar",
@@ -1472,7 +1471,7 @@
         instagramUrl: "https://www.instagram.com/oscar_medya",
         facebookUrl: "https://www.facebook.com/share/1KW5no4ns4/",
         shopierUrl: "https://www.shopier.com/oscarmedya",
-        portalApiUrl: ""
+        portalApiUrl: "https://script.google.com/macros/s/AKfycbw0MRfg7W16PkrUNiZDthfn9MpIl6TWoG5Xgu9RvejXG-fNhgCSeQ-pNrIB_pgN8QE0dA/exec"
       };
 
       var MODULES = [
@@ -1514,7 +1513,7 @@
         },
         {
           q: "Uygulamayı nereden indirmeliyim?",
-          a: "Oscar, güvenlik ve otomatik güncellemeler için yalnızca Google Play Store üzerinden kurulur. Play Store davet bağlantısını almak için yukarıdaki formdan Gmail bilginizi hazırlayıp WhatsApp grubumuz veya Telegram kanalımızdan iletebilirsiniz."
+          a: "Oscar, güvenlik ve otomatik güncellemeler için yalnızca Google Play Store üzerinden kurulur. Play Store davet bağlantısını almak için yukarıdaki formdan Gmail bilginizi gönderebilir veya WhatsApp grubumuz / Telegram kanalımızdan iletebilirsiniz."
         },
         {
           q: "Lisansı nereden ve nasıl satın alabilirim?",
@@ -1553,7 +1552,7 @@
       var QUICK_HELP = [
         { q: "Aracımda çalışır mı?", a: "Aracınızda Android Auto varsa ve telefonunuz Android 8.0+ ise genellikle çalışır. 24 saat ücretsiz denemeyle kendi aracınızda test edebilirsiniz." },
         { q: "Nasıl satın alırım?", a: "Aylık (MO01), Senelik (YR01) ve Sınırsız (UNL1) paketlerini resmi Shopier mağazamız üzerinden güvenle inceleyip satın alabilirsiniz." },
-        { q: "Nasıl indiririm?", a: "Oscar yalnızca Google Play Store üzerinden indirilir. '24 Saat Deneme Talebi' formundan Play Store Gmail adresinizi hazırlayıp WhatsApp grubumuz veya Telegram’dan iletin; onay sonrası indirme bağlantısı paylaşılır." },
+        { q: "Nasıl indiririm?", a: "Oscar yalnızca Google Play Store üzerinden indirilir. '24 Saat Deneme Talebi' formundan Play Store Gmail adresinizi gönderin; onay sonrası indirme bağlantısı otomatik e-posta olarak iletilir." },
         { q: "Lisansımı nasıl etkinleştiririm?", a: "Oscar içinde Ayarlar → Lisans & Hesap ekranına size tanımlanan Gmail adresini ve ABOX-... formatındaki lisans anahtarını girip Etkinleştir’e basın." },
         { q: "Telefon değiştirdim", a: "Sayfadaki 'Cihaz Değiştir' sekmesinden kayıtlı Gmail adresiniz ve yeni telefondaki CAR-... cihaz kimliğiyle talep oluşturup destek grubumuza gönderin." },
         { q: "İki simge görünmüyor", a: "Telefonda Android Auto → Başlatıcıyı özelleştirme → Gizli Uygulamalar listesinde 'Oscar' ve 'Oscar Tam Ekran' kutularının işaretli olduğunu kontrol edin." },
@@ -1786,11 +1785,13 @@
       document.getElementById("formTrial").addEventListener("submit", function (e) {
         e.preventDefault();
         var box = document.getElementById("resTrial");
+        var submitBtn = e.target.querySelector("button[type='submit']");
         var email = document.getElementById("trialEmail").value.trim().toLowerCase();
         var phone = document.getElementById("trialPhone").value.trim() || "-";
         var car = document.getElementById("trialCar").value.trim() || "-";
         var src = document.getElementById("trialSource").value;
         var ok = document.getElementById("trialConfirm").checked;
+        var honeypot = (document.getElementById("trialWebsite") || {}).value || "";
 
         if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
           renderResult(box, true, "Eksik veya geçersiz Gmail adresi", "Lütfen Google Play Store’da kullandığınız geçerli bir e-posta adresi girin.");
@@ -1810,26 +1811,58 @@
           "Kaynak: " + src
         ].join("\n");
 
-        if (SITE_CONFIG.portalApiUrl) {
-          fetch(SITE_CONFIG.portalApiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "trial_request", email: email, phone: phone, car: car, source: src })
-          })
-            .then(function () {
-              renderResult(box, false, "✅ Talebiniz alındı! Onay sonrası Google Play bağlantısı size iletilecektir.", text);
-            })
-            .catch(function () {
-              renderResult(box, false, "✅ Talebiniz hazırlandı! Metni kopyalayıp WhatsApp grubumuz veya Telegram’dan paylaşabilirsiniz.", text);
-            });
+        if (!SITE_CONFIG.portalApiUrl) {
+          renderResult(box, false, "✅ Talebiniz hazırlandı! Metni kopyalayıp WhatsApp grubumuz veya Telegram üzerinden iletebilirsiniz.", text);
           return;
         }
 
-        renderResult(box, false, "✅ Talebiniz hazırlandı! Metni kopyalayıp WhatsApp grubumuz veya Telegram üzerinden iletebilirsiniz.", text);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "⏳ Gönderiliyor…";
+        }
+
+        fetch(SITE_CONFIG.portalApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "trial_request",
+            email: email,
+            phone: phone,
+            car: car,
+            source: src,
+            website: honeypot
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.ok) {
+              renderResult(box, true, "Gönderim tamamlanamadı", (d && d.message) || "Lütfen birkaç saniye sonra tekrar deneyin.");
+              return;
+            }
+            var heading = "✅ İşlem tamamlandı";
+            if (d.status === "SENT") heading = "📬 Kurulum bağlantısı mail olarak gönderildi!";
+            else if (d.status === "ALREADY_SENT") heading = "ℹ️ Bağlantı daha önce gönderilmiş";
+            else if (d.status === "PENDING") heading = "⏳ Talebiniz alındı ve sırada bekliyor";
+            else if (d.status === "REJECTED") {
+              renderResult(box, true, "Talep onaylanamadı", d.message || "Bilgi için destek kanalımızdan ulaşabilirsiniz.");
+              return;
+            }
+            renderResult(box, false, heading, (d.message ? d.message + "\n\n" : "") + text);
+          })
+          .catch(function () {
+            renderResult(box, false, "⚠️ Otomatik mail servisine ulaşılamadı; metni kopyalayıp WhatsApp grubumuz veya Telegram üzerinden paylaşabilirsiniz.", text);
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "✅ Deneme Talebi Oluştur";
+            }
+          });
       });
 
       document.getElementById("btnCheckTrialStatus").addEventListener("click", function () {
         var box = document.getElementById("resTrial");
+        var checkBtn = document.getElementById("btnCheckTrialStatus");
         var email = document.getElementById("trialEmail").value.trim().toLowerCase();
         if (!email || email.indexOf("@") === -1) {
           renderResult(box, true, "E-posta gerekli", "Durum sorgulamak için önce yukarıya başvuru yaptığınız Gmail adresini yazın.");
@@ -1840,13 +1873,34 @@
           renderResult(box, false, "ℹ️ Otomatik sorgulama henüz bağlı değil. Metni kopyalayıp WhatsApp grubumuz veya Telegram’dan durumunuzu sorabilirsiniz.", txt);
           return;
         }
+
+        if (checkBtn) {
+          checkBtn.disabled = true;
+          checkBtn.textContent = "⏳ Sorgulanıyor…";
+        }
+
         fetch(SITE_CONFIG.portalApiUrl + "?action=status&email=" + encodeURIComponent(email))
           .then(function (r) { return r.json(); })
           .then(function (d) {
-            renderResult(box, false, "Başvuru Durumu", JSON.stringify(d, null, 2));
+            if (!d || !d.ok) {
+              renderResult(box, true, "Sorgulanamadı", (d && d.message) || "Geçerli bir Gmail adresi girin.");
+              return;
+            }
+            var label = "Başvuru Durumu";
+            if (d.status === "APPROVED_SENT") label = "✅ Onaylandı — Mail Gönderildi";
+            else if (d.status === "PENDING") label = "⏳ Beklemede";
+            else if (d.status === "REJECTED") label = "⚠ Onaylanmadı";
+            else if (d.status === "NOT_FOUND") label = "ℹ️ Kayıt Bulunamadı";
+            renderResult(box, false, label, (d.message || "") + (d.sentAt ? ("\nGönderim Tarihi: " + d.sentAt) : ""));
           })
           .catch(function () {
             renderResult(box, true, "Sorgulanamadı", "Şu anda sunucuya ulaşılamadı. Lütfen biraz sonra tekrar deneyin.");
+          })
+          .finally(function () {
+            if (checkBtn) {
+              checkBtn.disabled = false;
+              checkBtn.textContent = "🔎 Durum Sorgula";
+            }
           });
       });
 
