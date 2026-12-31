@@ -28,6 +28,13 @@
       "type": "live",
       "url": "https://raw.githubusercontent.com/bkmlojfiloyonetimi-gif/AracMedya-Yayin/main/lists/tum-list.m3u",
       "enabled": true
+    },
+    {
+      "id": "ozel-liste",
+      "name": "GÜNCEL TV",
+      "type": "live",
+      "url": "https://gist.githubusercontent.com/Realist33/7a2bfb5452cd155bf1b9c8132708c0eb/raw/6054ef9bd6f93d7db303c186053f2b4041be5dbc/VavoTvKategoriliLogolu.m3u",
+      "enabled": true
     }
   ]
 }
