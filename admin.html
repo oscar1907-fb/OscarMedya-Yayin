@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oscar — Yönetim Paneli (Onay, Duyuru ve Linkler)</title>
+  <title>Oscar Medya — Birleşik Yönetim Merkezi</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <style>
     :root {
       --bg: #eef3f9;
+      --bg-soft: #e2eaf4;
       --card: #ffffff;
       --card-muted: #f8fafc;
       --border: #cbd5e1;
@@ -28,6 +29,8 @@
       --danger: #dc2626;
       --danger-dark: #b91c1c;
       --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-dark: #6d28d9;
       --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
     }
@@ -38,13 +41,21 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 14px 56px;
+      padding: 20px 14px 60px;
       -webkit-font-smoothing: antialiased;
     }
     button, input, textarea, select { font-family: inherit; }
     a { color: var(--accent-dark); text-decoration: none; }
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
 
-    .wrap { max-width: 1080px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
 
     .card-3d {
       background: var(--card);
@@ -70,12 +81,13 @@
       gap: 12px;
     }
     .brand-logo {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       object-fit: cover;
       background: #020617;
       border: 2px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
     }
     .header-bar h1 {
       font-size: 21px;
@@ -94,12 +106,12 @@
       justify-content: center;
       gap: 6px;
       border-radius: 11px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
     .btn:active { transform: translateY(2px); }
@@ -135,6 +147,14 @@
       border-color: var(--warn-dark);
       border-bottom: 4px solid var(--warn-dark);
     }
+    .btn-warn:hover { background: linear-gradient(180deg, #fbbf24 0%, var(--warn) 100%); }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #8b5cf6 0%, var(--purple) 100%);
+      color: #fff;
+      border-color: var(--purple-dark);
+      border-bottom: 4px solid var(--purple-dark);
+    }
 
     .btn-secondary {
       background: #ffffff;
@@ -146,11 +166,11 @@
 
     .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; border-bottom-width: 3px; }
 
-    /* Sekmeler */
+    /* 5 Sekme Çubuğu */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
       margin-bottom: 16px;
     }
     .tab-btn {
@@ -159,14 +179,15 @@
       border: 1px solid var(--border);
       border-bottom: 4px solid var(--border);
       border-radius: 13px;
-      padding: 13px 12px;
-      font-size: 14px;
+      padding: 12px 8px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn:hover { border-color: var(--accent); background: var(--card-muted); }
     .tab-btn.active {
-      background: var(--accent);
+      background: linear-gradient(180deg, #0ea5e9 0%, var(--accent) 100%);
       color: #ffffff;
       border-color: var(--accent-dark);
       border-bottom-color: var(--accent-dark);
@@ -174,7 +195,31 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Formlar */
+    /* Ortak GitHub Depo & Token Çubuğu (Sekme 2, 3, 4 için) */
+    .gh-shared-bar {
+      display: none;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 1px solid #7dd3fc;
+      border-bottom: 4px solid #38bdf8;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .gh-shared-bar.visible { display: block; }
+    .gh-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .gh-hint {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #0c4a6e;
+    }
+
+    /* Form Elemanları */
     label.field-label {
       display: block;
       font-size: 12.5px;
@@ -182,7 +227,7 @@
       color: var(--text);
       margin: 10px 0 5px;
     }
-    input[type="text"], input[type="password"], input[type="url"], textarea {
+    input[type="text"], input[type="password"], input[type="url"], textarea, select {
       width: 100%;
       background: #ffffff;
       color: var(--text);
@@ -191,12 +236,13 @@
       padding: 10px 12px;
       font-size: 14px;
     }
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
     }
     textarea { min-height: 92px; resize: vertical; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 
     .row {
       display: flex;
@@ -204,8 +250,21 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .row-end {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .grow { flex: 1; min-width: 200px; }
 
-    /* Durum Mesajları */
+    .section-divider {
+      border: none;
+      border-top: 2px solid var(--divider);
+      margin: 16px 0;
+    }
+
+    /* Durum & Bilgi Kutuları */
     .status-box {
       display: none;
       margin-top: 12px;
@@ -214,10 +273,33 @@
       font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
+      line-height: 1.5;
     }
     .status-box.ok { background: var(--success-soft); border-color: #6ee7b7; color: #064e3b; display: block; }
     .status-box.err { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; display: block; }
     .status-box.info { background: var(--accent-soft); border-color: #7dd3fc; color: #0c4a6e; display: block; }
+    .status-box.warn { background: var(--warn-soft); border-color: #fcd34d; color: #78350f; display: block; }
+
+    .guide-box {
+      background: var(--accent-soft);
+      border: 1px solid #7dd3fc;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: #0c4a6e;
+      margin-bottom: 14px;
+    }
+    .warn-box {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--warn);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
 
     /* İstatistik Kartları */
     .stats-grid {
@@ -321,29 +403,62 @@
     .badge-ok { background: var(--success-soft); color: #065f46; border: 1px solid #6ee7b7; }
     .badge-reject { background: var(--danger-soft); color: #991b1b; border: 1px solid #fca5a5; }
 
-    .email-cell {
-      font-weight: 800;
-      color: var(--text);
-      word-break: break-all;
-    }
-    .meta-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .email-cell { font-weight: 800; color: var(--text); word-break: break-all; }
+    .meta-sub { font-size: 12px; color: var(--text-muted); }
 
-    /* Bilgi Kutusu */
-    .guide-box {
-      background: var(--accent-soft);
-      border: 1px solid #7dd3fc;
-      border-left: 5px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px 15px;
+    /* M3U Kaynak Kartları */
+    .source-card {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(120px, 0.65fr) minmax(220px, 1.8fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .source-grid label { margin-top: 0; }
+    .source-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+    }
+    .source-enabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 13px;
-      color: #0c4a6e;
-      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .source-id {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-right: auto;
+      word-break: break-all;
     }
 
     /* Linkler Listesi */
+    .link-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin: 18px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--divider);
+    }
+    .link-group-title:first-child { margin-top: 4px; }
     .link-row {
       display: flex;
       align-items: center;
@@ -355,22 +470,23 @@
       border-bottom: 3px solid var(--border);
       border-radius: 12px;
       background: var(--card-muted);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
-    .link-info { min-width: 220px; flex: 1; }
+    .link-info { min-width: 240px; flex: 1; }
     .link-info strong { display: block; font-size: 14.5px; color: var(--text); }
     .link-info code {
       display: inline-block;
       margin-top: 3px;
       font-size: 12px;
       color: var(--accent-dark);
+      background: #e0f2fe;
       word-break: break-all;
     }
     .link-info span {
       display: block;
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .collapse-box {
@@ -379,9 +495,15 @@
       border-top: 1px dashed var(--border);
     }
 
-    @media (max-width: 780px) {
-      .tabs { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .gh-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .source-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .tabs { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -390,51 +512,80 @@
     <!-- ÜST BAŞLIK -->
     <div class="card-3d header-bar">
       <div class="brand-box">
-        <img class="brand-logo" src="logo.jpg" alt="Oscar" onerror="this.style.display='none';" />
+        <img class="brand-logo" src="logo.jpg" alt="Oscar Logo" onerror="this.style.display='none';" />
         <div>
-          <h1>Oscar Medya — Yönetim Paneli</h1>
-          <p>Deneme onayları, canlı duyurular ve tüm bağlantılar tek ekranda</p>
+          <h1>Oscar Medya — Birleşik Yönetim Merkezi</h1>
+          <p>Deneme onayları, duyurular, ortak M3U listeleri, Özel Kokpit ve tüm linkler tek adreste</p>
         </div>
       </div>
       <div class="row">
-        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Canlı kullanıcı web sitesini yeni sekmede aç">🌐 Ana Siteyi Aç</a>
-        <a href="https://play.google.com/console" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" title="Google Play Console Kapalı Test listesine git">▶ Play Console</a>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="Müşterilerin gördüğü ana tanıtım sitesini yeni sekmede aç">🌐 Ana Site</a>
+        <a href="https://play.google.com/console" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" title="Google Play Console Kapalı Test e-posta listesine git">▶ Play Console</a>
+        <a href="https://github.com/oscar1907-fb/OscarMedya-Yayin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="OscarMedya-Yayin GitHub deposunu yeni sekmede aç">📁 Yayın Deposu</a>
       </div>
     </div>
 
-    <!-- SEKMELER -->
+    <!-- 5 SEKME -->
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="trials" title="Bekleyen deneme taleplerini gör, Gmail'leri toplu kopyala ve tek tıkla mail gönder">🎁 Deneme Talepleri &amp; Onay</button>
-      <button type="button" class="tab-btn" data-tab="ann" title="Sitede ve uygulamada görünecek canlı duyuruyu düzenle">🔔 Duyuru Yönetimi</button>
-      <button type="button" class="tab-btn" data-tab="links" title="Oscar Medya için oluşturduğun tüm web, panel, depo ve sosyal medya linkleri">🔗 Tüm Linklerim</button>
+      <button type="button" class="tab-btn active" data-tab="trials" title="Bekleyen deneme taleplerini gör, Play Console için Gmail'leri toplu kopyala ve tek tıkla kurulum maili gönder">🎁 Deneme &amp; Onay</button>
+      <button type="button" class="tab-btn" data-tab="ann" title="Sitede ve uygulamada görünecek canlı duyuruyu düzenle (duyuru.json)">🔔 Duyuru</button>
+      <button type="button" class="tab-btn" data-tab="m3u" title="lists/ klasöründeki M3U dosyalarını ortak kataloğa ekle, aç veya kapat (media_catalog.json)">📡 M3U Listeleri</button>
+      <button type="button" class="tab-btn" data-tab="kokpit" title="Özel Kokpit URL'sini ve uzaktan uygulama ayarlarını güncelle (remote_config.json)">🧭 Özel Kokpit</button>
+      <button type="button" class="tab-btn" data-tab="links" title="Oscar Medya ile ilgili tüm web, panel, API, depo ve sosyal medya bağlantıların">🔗 Tüm Linklerim</button>
     </div>
 
-    <!-- SEKME 1: DENEME TALEPLERİ & ONAY -->
+    <!-- ORTAK GİTHUB DEPO VE TOKEN ÇUBUĞU (DUYURU, M3U VE KOKPİT SEKMELERİNDE GÖRÜNÜR) -->
+    <div class="gh-shared-bar" id="ghSharedBar">
+      <div class="gh-grid">
+        <div>
+          <label class="field-label" for="selTargetRepo" style="margin-top:0;">🎯 Hedef GitHub Yayın Deposu</label>
+          <select id="selTargetRepo" title="Duyuru, M3U ve Kokpit değişikliklerinin okunup yazılacağı hedef depoyu seç">
+            <option value="oscar1907-fb/OscarMedya-Yayin">oscar1907-fb / OscarMedya-Yayin (Yeni Depo — Önerilen)</option>
+            <option value="bkmlojfiloyonetimi-gif/AracMedya-Yayin">bkmlojfiloyonetimi-gif / AracMedya-Yayin (Eski Depo)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="inpGhToken" style="margin-top:0;">🔑 GitHub Token (Seçili depo için yazma yetkili — sadece bu sekmede saklanır)</label>
+          <input id="inpGhToken" type="password" autocomplete="off" placeholder="ghp_... veya github_pat_... (her depo için ayrı hatırlanır)" />
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnReloadActiveGh" title="Seçili depodaki güncel verileri tekrar çek">↻ Depodan Çek</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnClearGhToken" title="Bu tarayıcı oturumundaki kayıtlı GitHub token'ını sil">🧹 Token Sil</button>
+        </div>
+      </div>
+      <div class="gh-hint" id="ghTargetHint">
+        Aktif hedef: <code>oscar1907-fb/OscarMedya-Yayin</code> • Token tarayıcı kapanınca otomatik silinir ve yalnızca GitHub API'ye gönderilir.
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SEKME 1: DENEME TALEPLERİ & ONAY (PORTAL.GS)              -->
+    <!-- ========================================================= -->
     <section class="panel active" id="panel-trials">
       <div class="card-3d">
         <div class="guide-box">
-          <strong>Hızlı Kullanım Akışı (E-Tablo açmadan):</strong>
+          <strong>E-Tablo Açmadan Onay Akışı:</strong>
           1) Yönetici şifreni (<code>ADMIN_PIN</code>) girip <strong>Giriş Yap / Listeyi Çek</strong> de.
-          2) <strong>📋 Bekleyen Gmail'leri Kopyala</strong> butonuna bas ve <strong>Play Console → Kapalı test → E-posta listeleri</strong> içine yapıştırıp kaydet.
-          3) Buraya dönüp <strong>✅ Tüm Bekleyenleri Onayla &amp; Mail Gönder</strong> (veya tek tek <strong>Onayla</strong>) butonuna bas.
+          2) <strong>📋 Bekleyen Gmail'leri Kopyala</strong> butonuna basıp <strong>Play Console → Kapalı test → E-posta listeleri</strong> içine yapıştır ve kaydet.
+          3) Buraya dönüp <strong>✅ Tüm Bekleyenleri Onayla &amp; Mail Gönder</strong> (veya satır bazlı <strong>Onayla</strong>) butonuna bas.
         </div>
 
-        <div class="row" style="align-items:flex-end;">
-          <div style="flex:1;min-width:220px;">
+        <div class="row-end">
+          <div class="grow">
             <label class="field-label" for="inpAdminPin" style="margin-top:0;">Yönetici Şifresi (Portal.gs içindeki ADMIN_PIN)</label>
             <input id="inpAdminPin" type="password" placeholder="Portal.gs içine yazdığın yönetici şifresini gir..." />
           </div>
           <button type="button" class="btn btn-primary" id="btnLoadTrials" title="Portal.gs üzerinden tüm başvuruları getir">🔄 Giriş Yap / Listeyi Çek</button>
-          <button type="button" class="btn btn-secondary" id="btnToggleApiCfg" title="Gerekirse Apps Script /exec adresini değiştir">⚙️ API Ayarı</button>
-          <button type="button" class="btn btn-secondary" id="btnClearPin" title="Tarayıcı oturumundaki şifreyi temizle">🔒 Çıkış</button>
+          <button type="button" class="btn btn-secondary" id="btnToggleApiCfg" title="Gerekirse Portal.gs /exec adresini değiştir">⚙️ API Ayarı</button>
+          <button type="button" class="btn btn-secondary" id="btnClearPin" title="Tarayıcı oturumundaki yönetici şifresini temizle">🔒 Çıkış</button>
         </div>
 
         <div class="collapse-box" id="apiCfgBox" style="display:none;">
           <label class="field-label" for="inpPortalApiUrl" style="margin-top:0;">Portal.gs Web Uygulaması (/exec) Adresi</label>
           <div class="row">
-            <input id="inpPortalApiUrl" type="url" style="flex:1;" />
-            <button type="button" class="btn btn-secondary btn-sm" id="btnSaveApiUrl" title="Bu tarayıcı için yeni API adresini kaydet">💾 Kaydet</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnResetApiUrl" title="Varsayılan /exec adresine dön">↺ Varsayılan</button>
+            <input id="inpPortalApiUrl" type="url" class="grow" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btnSaveApiUrl" title="Bu tarayıcı için yeni Portal.gs /exec adresini kaydet">💾 Kaydet</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetApiUrl" title="Varsayılan /exec adresine geri dön">↺ Varsayılan</button>
           </div>
         </div>
 
@@ -455,27 +606,27 @@
             <span>Reddedilen</span>
             <strong id="statRejected">0</strong>
           </div>
-          <div class="stat-box stat-info" title="Apps Script hesabının bugün kalan yaklaşık mail gönderim hakkı">
+          <div class="stat-box stat-info" title="Apps Script hesabının bugün kalan yaklaşık mail gönderim kotası">
             <span>Kalan Günlük Mail Kotası</span>
             <strong id="statQuota">-</strong>
           </div>
         </div>
 
         <div class="row">
-          <button type="button" class="btn btn-primary" id="btnCopyPendingComma" title="Tüm BEKLEMEDE olan Gmail adreslerini Play Console'a tek seferde yapıştırılacak şekilde virgüllü kopyalar">📋 Bekleyen Gmail'leri Kopyala (Play Console)</button>
+          <button type="button" class="btn btn-primary" id="btnCopyPendingComma" title="Tüm BEKLEMEDE olan Gmail adreslerini Play Console'a tek seferde yapıştırılacak virgüllü formatta kopyalar">📋 Bekleyen Gmail'leri Kopyala (Play Console)</button>
           <button type="button" class="btn btn-success" id="btnApproveAll" title="Play Console'a ekledikten sonra tüm bekleyenlere tek tıkla kurulum maili gönderir">✅ Tüm Bekleyenleri Onayla &amp; Mail Gönder</button>
-          <button type="button" class="btn btn-secondary" id="btnRefreshTrials" title="Tablodan güncel listeyi yeniden çek">↻ Yenile</button>
+          <button type="button" class="btn btn-secondary" id="btnRefreshTrials" title="Güncel başvuru listesini sunucudan yeniden çek">↻ Yenile</button>
         </div>
 
         <div class="filter-row">
           <div class="chips" id="trialFilterChips">
             <button type="button" class="chip active" data-filter="BEKLEMEDE" title="Sadece onay bekleyenleri göster">⏳ Bekleyenler</button>
-            <button type="button" class="chip" data-filter="ONAYLANDI_GONDERILDI" title="Mail gönderilmiş olanları göster">✅ Onaylananlar</button>
+            <button type="button" class="chip" data-filter="ONAYLANDI_GONDERILDI" title="Kurulum maili gönderilmiş olanları göster">✅ Onaylananlar</button>
             <button type="button" class="chip" data-filter="REDDEDILDI" title="Reddedilenleri göster">❌ Reddedilenler</button>
             <button type="button" class="chip" data-filter="ALL" title="Tüm başvuruları listele">Tümü</button>
           </div>
           <div style="min-width:220px;flex:0 1 280px;">
-            <input type="text" id="inpTrialSearch" placeholder="Gmail, telefon veya araç ara..." />
+            <input type="text" id="inpTrialSearch" placeholder="Gmail, telefon veya araç ara..." title="Listede anlık filtreleme yap" />
           </div>
         </div>
 
@@ -498,42 +649,123 @@
       </div>
     </section>
 
-    <!-- SEKME 2: DUYURU YÖNETİMİ (MEVCUT ADMIN.HTML İLE BİREBİR UYUMLU) -->
+    <!-- ========================================================= -->
+    <!-- SEKME 2: DUYURU YÖNETİMİ (duyuru.json)                    -->
+    <!-- ========================================================= -->
     <section class="panel" id="panel-ann">
-      <div class="card-3d" style="max-width:720px;margin:0 auto;">
+      <div class="card-3d" style="max-width:780px;margin:0 auto;">
         <h2 style="font-size:20px;margin-bottom:4px;">🔔 Duyuru Yönetim Paneli</h2>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Buradan yayınladığın duyuru hem web sitende hem de tüm kullanıcıların uygulamasında anında görünür (<code>OscarMedya-Yayin/duyuru.json</code>).</p>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Buradan yayınladığın duyuru hem web sitende hem de tüm kullanıcıların uygulamasında anında görünür (<code>duyuru.json</code>).</p>
 
-        <label class="field-label" for="ghToken">GitHub Token (Sadece bu tarayıcı oturumunda saklanır)</label>
-        <input id="ghToken" type="password" placeholder="ghp_... (repo yetkili Personal Access Token)" />
-
-        <div class="row" style="margin-top:12px;">
-          <input id="chkActive" type="checkbox" checked style="width:18px;height:18px;cursor:pointer;" />
-          <label for="chkActive" style="font-size:14px;font-weight:700;cursor:pointer;">Duyuru Aktif (Kullanıcılara göster)</label>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="chkAnnActive" type="checkbox" checked />
+          <label for="chkAnnActive" style="font-size:14px;font-weight:800;cursor:pointer;">Duyuru Aktif (Kullanıcılara ve web sitesine göster)</label>
         </div>
 
-        <label class="field-label" for="inpTitle">Duyuru Başlığı</label>
-        <input id="inpTitle" type="text" placeholder="Örn: Yeni Sürüm Yayında!" />
+        <label class="field-label" for="inpAnnTitle">Duyuru Başlığı</label>
+        <input id="inpAnnTitle" type="text" placeholder="Örn: Yeni Özellikler ve Güncel Bilgilendirme" />
 
-        <label class="field-label" for="inpMsg">Duyuru Mesajı</label>
-        <textarea id="inpMsg" placeholder="Kullanıcılara gösterilecek ana mesaj..."></textarea>
+        <label class="field-label" for="inpAnnMsg">Duyuru Mesajı</label>
+        <textarea id="inpAnnMsg" placeholder="Kullanıcılara gösterilecek ana mesaj..."></textarea>
 
-        <label class="field-label" for="inpBullets">Yenilikler / Maddeler (Her satır 1 madde)</label>
-        <textarea id="inpBullets" placeholder="Direksiyon medya tuşları eklendi&#10;Canlı TV hızlandırıldı"></textarea>
+        <label class="field-label" for="inpAnnBullets">Yenilikler / Maddeler (Her satır 1 madde)</label>
+        <textarea id="inpAnnBullets" placeholder="Direksiyon medya tuşları eklendi&#10;Canlı TV hızlandırıldı"></textarea>
 
-        <div class="row" style="margin-top:14px;">
-          <button type="button" class="btn btn-secondary" id="btnLoadAnn" title="Mevcut duyuru.json içeriğini kutulara doldur">↻ Mevcut Duyuruyu Çek</button>
-          <button type="button" class="btn btn-primary" id="btnPublishAnn" title="Değişiklikleri OscarMedya-Yayin deposundaki duyuru.json dosyasına yaz">🚀 Duyuruyu Yayınla</button>
+        <div class="row" style="margin-top:16px;">
+          <button type="button" class="btn btn-secondary" id="btnLoadAnn" title="Seçili depodaki güncel duyuru.json içeriğini kutulara yükle">↻ Mevcut Duyuruyu Çek</button>
+          <button type="button" class="btn btn-primary" id="btnPublishAnn" title="Değişiklikleri seçili depodaki duyuru.json dosyasına kaydet ve yayınla">🚀 Duyuruyu Yayınla</button>
         </div>
         <div id="annStatusBox" class="status-box"></div>
       </div>
     </section>
 
-    <!-- SEKME 3: TÜM LİNKLERİM -->
+    <!-- ========================================================= -->
+    <!-- SEKME 3: ORTAK M3U LİSTELERİ (media_catalog.json)         -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-m3u">
+      <div class="card-3d">
+        <h2 style="font-size:20px;margin-bottom:4px;">📡 Ortak M3U Listeleri (Canlı TV / Film / Dizi / Radyo)</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Burada etkinleştirilen kaynaklar seçili deponun <code>media_catalog.json</code> dosyasına yazılır ve uygulamalarda ortak katalog olarak görünür. Kullanıcıların kendi eklediği M3U listeleri bozulmaz.</p>
+
+        <div id="m3uRepoMismatchWarn" class="warn-box" style="display:none;">
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <strong>Not:</strong> Katalogdaki bazı M3U bağlantıları hâlâ eski <code>bkmlojfiloyonetimi-gif/AracMedya-Yayin</code> deposunu gösteriyor. İstersen olduğu gibi bırakabilir veya aşağıdaki butonla mevcut satırların adreslerini seçili depoya çevirebilirsin.
+            </div>
+            <button type="button" class="btn btn-warn btn-sm" id="btnFixM3uUrls" title="Listedeki eski AracMedya-Yayin raw bağlantılarını seçili hedef depoya çevirir (yayınlamadan kaydedilmez)">🔄 Adresleri Seçili Depoya Çevir</button>
+          </div>
+        </div>
+
+        <div class="row-end">
+          <div class="grow">
+            <label class="field-label" for="selM3uFile" style="margin-top:0;">lists/ Klasöründen Hazır M3U Dosyası Ekle</label>
+            <select id="selM3uFile" title="Seçili deponun lists/ klasöründeki .m3u dosyaları">
+              <option value="">Listeler yükleniyor…</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnAddSelectedM3u" title="Seçilen .m3u dosyasını aşağıdaki ortak katalog listesine ekle">＋ Kataloğa Ekle</button>
+          <button type="button" class="btn btn-secondary" id="btnAddManualM3u" title="Dışarıdan özel bir HTTP/HTTPS M3U bağlantısı eklemek için boş satır aç">＋ Manuel Link Ekle</button>
+          <button type="button" class="btn btn-secondary" id="btnReloadM3uFiles" title="lists/ klasöründeki .m3u dosyalarını GitHub'dan tekrar listele">↻ Dosyaları Yenile</button>
+        </div>
+
+        <p style="font-size:12.5px;color:var(--text-muted);margin-top:8px;">
+          Yeni <code>.m3u</code> dosyası yüklemek için GitHub'da <a id="lnkListsFolder" href="https://github.com/oscar1907-fb/OscarMedya-Yayin/tree/main/lists" target="_blank" rel="noopener noreferrer" style="font-weight:700;">lists/ klasörünü aç →</a>
+        </p>
+      </div>
+
+      <div class="card-3d">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <h3 style="font-size:17px;">Ortak Katalog Kaynakları (<span id="m3uCountLabel">0</span>)</h3>
+          <div class="row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnReloadCatalog" title="Seçili depodaki media_catalog.json dosyasını yeniden yükle">↻ Mevcut Ayarları Çek</button>
+            <button type="button" class="btn btn-success btn-sm" id="btnPublishCatalog" title="Katalog değişikliklerini seçili deponun media_catalog.json dosyasına kaydet ve yayınla">🚀 Kaydet ve Herkese Yayınla</button>
+          </div>
+        </div>
+
+        <div id="m3uSourcesContainer">
+          <p style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">Katalog yükleniyor…</p>
+        </div>
+
+        <div id="m3uStatusBox" class="status-box"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKME 4: ÖZEL KOKPİT & UZAKTAN AYAR (remote_config.json)  -->
+    <!-- ========================================================= -->
+    <section class="panel" id="panel-kokpit">
+      <div class="card-3d" style="max-width:780px;margin:0 auto;">
+        <h2 style="font-size:20px;margin-bottom:4px;">🧭 Özel Kokpit &amp; Uzaktan Yapılandırma</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Seçili depodaki <code>remote_config.json</code> dosyasını güvenli şekilde günceller. Kaydettiğinde dosyadaki diğer alanlar korunur.</p>
+
+        <label class="field-label" for="inpKokpitUrl">Özel Kokpit / Kadran URL *</label>
+        <input id="inpKokpitUrl" type="url" autocomplete="url" placeholder="https://kadran-auto.ai.studio/" />
+
+        <label class="field-label" for="inpRemoteAppName">Uygulama Görünen Adı (appName)</label>
+        <input id="inpRemoteAppName" type="text" placeholder="Oscar" />
+
+        <label class="field-label" for="inpRemoteAdminEmails">Yönetici E-Postaları (adminEmails — virgülle ayırarak yazabilirsin)</label>
+        <input id="inpRemoteAdminEmails" type="text" placeholder="osmantopuz92fb@gmail.com" />
+
+        <label class="field-label" for="inpRemoteLicenseApi">Lisans API Adresi (licenseApiUrl — zorunlu olmadıkça değiştirme)</label>
+        <input id="inpRemoteLicenseApi" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+
+        <div class="row" style="margin-top:16px;">
+          <button type="button" class="btn btn-secondary" id="btnLoadRemoteCfg" title="Seçili depodaki güncel remote_config.json dosyasını çek">↻ Yayındaki Ayarı Çek</button>
+          <button type="button" class="btn btn-primary" id="btnPublishRemoteCfg" title="Değişiklikleri seçili deponun remote_config.json dosyasına kaydet ve yayınla">🚀 Tüm Kullanıcılara Yayınla</button>
+        </div>
+
+        <div id="kokpitStatusBox" class="status-box"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEKME 5: TÜM LİNKLERİM                                    -->
+    <!-- ========================================================= -->
     <section class="panel" id="panel-links">
       <div class="card-3d">
         <h2 style="font-size:20px;margin-bottom:4px;">🔗 Oscar Medya — Tüm Linklerim</h2>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Artık tek tek link aramana gerek yok; bu sayfayı yer imlerine ekle, tüm adreslerin burada hazır dursun.</p>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">Sadece bu <code>admin.html</code> sayfasını yer imlerine eklemen yeterli; diğer tüm site, panel, API, depo ve sosyal medya adreslerin burada kategorili halde durur.</p>
         <div id="linksContainer"></div>
       </div>
     </section>
@@ -544,80 +776,135 @@
       "use strict";
 
       var DEFAULT_PORTAL_API = "https://script.google.com/macros/s/AKfycbw0MRfg7W16PkrUNiZDthfn9MpIl6TWoG5Xgu9RvejXG-fNhgCSeQ-pNrIB_pgN8QE0dA/exec";
-      var OWNER = "oscar1907-fb";
-      var REPO = "OscarMedya-Yayin";
-      var FILE_PATH = "duyuru.json";
+      var LICENSE_API_URL = "https://script.google.com/macros/s/AKfycbzxs8UQ8Mal72bTIFvUVSAOR9w_z_sI5uSHKk8NGE-M7hGJxdlP-yPktlYSf4rWWTPq/exec";
+      var DEFAULT_REPO = "oscar1907-fb/OscarMedya-Yayin";
+      var BRANCH = "main";
 
-      var SAVED_LINKS = [
+      var LINK_GROUPS = [
         {
-          title: "Yönetim Paneli (Bu Sayfa)",
-          url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/admin.html",
-          desc: "Deneme onaylama, duyuru yayınlama ve link arşivi (tarayıcıda yer imi yap)."
+          group: "Yönetim ve Canlı Web Sayfaları",
+          items: [
+            {
+              title: "Birleşik Yönetim Paneli (Bu Sayfa — Yer İmine Ekle)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/admin.html",
+              desc: "Deneme onayları, duyurular, ortak M3U listeleri, Özel Kokpit ve tüm linkler tek yerde."
+            },
+            {
+              title: "Canlı Müşteri Tanıtım & Deneme Sitesi",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/",
+              desc: "Müşterilerle ve sosyal medyada paylaşacağın ana web adresin."
+            },
+            {
+              title: "Gizlilik Politikası (Google Play İçin)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/privacy.html",
+              desc: "Google Play Console üzerinde kayıtlı resmi gizlilik politikası sayfası."
+            },
+            {
+              title: "Google Play Console (Kapalı Test E-Posta Listeleri)",
+              url: "https://play.google.com/console",
+              desc: "Oscar Medya -> Test etme -> Kapalı test -> Alpha -> Test kullanıcıları."
+            }
+          ]
         },
         {
-          title: "Canlı Web Sitesi (Müşteri Sayfası)",
-          url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/",
-          desc: "Müşterilere ve sosyal medyaya paylaşacağın resmi tanıtım & deneme sitesi."
+          group: "GitHub Depoları ve Dosya Klasörleri",
+          items: [
+            {
+              title: "GitHub Yayın Deposu (KULLANACAĞIN DEPO)",
+              url: "https://github.com/oscar1907-fb/OscarMedya-Yayin",
+              desc: "index.html, admin.html, privacy.html, görseller ve listeler bu depoda yönetilir."
+            },
+            {
+              title: "M3U Dosyaları Klasörü (lists/)",
+              url: "https://github.com/oscar1907-fb/OscarMedya-Yayin/tree/main/lists",
+              desc: "Yeni .m3u kanal/film/dizi dosyalarını buraya yükleyip M3U sekmesinden etkinleştirebilirsin."
+            },
+            {
+              title: "GitHub Uygulama Kod Deposu (APK — DOKUNMA)",
+              url: "https://github.com/oscar1907-fb/OscarMedyaMerkezi",
+              desc: "Android uygulama kaynak kodları. Kapalı test 1.0.51 ile devam ettiğin için dokunmana gerek yok."
+            },
+            {
+              title: "Eski Yayın Deposu (AracMedya-Yayin — Yedek)",
+              url: "https://github.com/bkmlojfiloyonetimi-gif/AracMedya-Yayin",
+              desc: "Önceki hesapta kalan eski yayın deposu; uygulama hâlâ buradan okuyorsa silme."
+            }
+          ]
         },
         {
-          title: "Gizlilik Politikası (Play Store İçin)",
-          url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/privacy.html",
-          desc: "Google Play Console'a tanımlı resmi gizlilik politikası sayfası."
+          group: "Sunucu API'leri ve Canlı JSON Dosyaları",
+          items: [
+            {
+              title: "Deneme Talebi & Mail Onay API (Portal.gs /exec)",
+              url: DEFAULT_PORTAL_API,
+              desc: "Web sitesi deneme formu, tek tıkla mail onayı ve bu panelin 1. sekmesi bu adresi kullanır."
+            },
+            {
+              title: "Lisans Sistemi API (Code.gs /exec)",
+              url: LICENSE_API_URL,
+              desc: "Uygulamanın remote_config.json içinde kullandığı asıl lisans aktivasyon ve doğrulama sunucusu."
+            },
+            {
+              title: "Canlı Duyuru JSON (duyuru.json)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/duyuru.json",
+              desc: "Duyuru sekmesinden güncellenen canlı duyuru verisi."
+            },
+            {
+              title: "Canlı M3U Katalog JSON (media_catalog.json)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/media_catalog.json",
+              desc: "M3U Listeleri sekmesinden yönetilen ortak kanal/dizi kataloğu."
+            },
+            {
+              title: "Canlı Uzaktan Ayar JSON (remote_config.json)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/remote_config.json",
+              desc: "Özel Kokpit URL, uygulama adı ve lisans API ayarlarını barındıran dosya."
+            },
+            {
+              title: "Yedek Eski M3U Paneli (lists-admin.html)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/lists-admin.html",
+              desc: "Bozmadan yedek olarak bırakılan eski ayrı M3U sayfası."
+            },
+            {
+              title: "Yedek Eski Kokpit Paneli (kokpit-admin.html)",
+              url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/kokpit-admin.html",
+              desc: "Bozmadan yedek olarak bırakılan eski ayrı Kokpit sayfası."
+            }
+          ]
         },
         {
-          title: "Google Play Console (Kapalı Test E-Posta Listesi)",
-          url: "https://play.google.com/console",
-          desc: "Oscar Medya -> Test etme -> Kapalı test -> Alpha -> Test kullanıcıları."
-        },
-        {
-          title: "GitHub Yayın Deposu (KULLANACAĞIN DEPO)",
-          url: "https://github.com/oscar1907-fb/OscarMedya-Yayin",
-          desc: "index.html, admin.html, privacy.html ve site görsellerini yönettiğin depo."
-        },
-        {
-          title: "GitHub Uygulama Kod Deposu (APK — DOKUNMA)",
-          url: "https://github.com/oscar1907-fb/OscarMedyaMerkezi",
-          desc: "Android uygulama kaynak kodları. Yeni APK çıkarmayacaksan dokunma."
-        },
-        {
-          title: "Portal.gs Otomatik Mail & Onay API (/exec)",
-          url: DEFAULT_PORTAL_API,
-          desc: "Gizli pencerede açınca ok:true, version:2.0 dönmelidir."
-        },
-        {
-          title: "Canlı Duyuru JSON Dosyası",
-          url: "https://oscar1907-fb.github.io/OscarMedya-Yayin/duyuru.json",
-          desc: "Duyuru panelinden güncellenen canlı duyuru verisi."
-        },
-        {
-          title: "Shopier Mağaza",
-          url: "https://www.shopier.com/oscarmedya",
-          desc: "Aylık, senelik ve sınırsız lisans satış sayfan."
-        },
-        {
-          title: "WhatsApp Destek Grubu",
-          url: "https://chat.whatsapp.com/DzfagkSjbbC2dYK1Ofad4S",
-          desc: "Müşteri destek ve kurulum grubu."
-        },
-        {
-          title: "Telegram Kanalı (@oscarotomedia)",
-          url: "https://t.me/oscarotomedia",
-          desc: "Duyuru ve destek kanalı."
-        },
-        {
-          title: "Instagram (@oscar_medya)",
-          url: "https://www.instagram.com/oscar_medya",
-          desc: "Resmi Instagram hesabı."
-        },
-        {
-          title: "Facebook Sayfası",
-          url: "https://www.facebook.com/share/1KW5no4ns4/",
-          desc: "Resmi Facebook paylaşım bağlantısı."
+          group: "Mağaza ve Sosyal Medya Kanalları",
+          items: [
+            {
+              title: "Shopier Mağaza",
+              url: "https://www.shopier.com/oscarmedya",
+              desc: "Aylık, senelik ve sınırsız lisans satış sayfası."
+            },
+            {
+              title: "WhatsApp Destek Grubu",
+              url: "https://chat.whatsapp.com/DzfagkSjbbC2dYK1Ofad4S",
+              desc: "Kullanıcı destek ve kurulum grubu."
+            },
+            {
+              title: "Telegram Kanalı (@oscarotomedia)",
+              url: "https://t.me/oscarotomedia",
+              desc: "Resmi Telegram duyuru ve destek kanalı."
+            },
+            {
+              title: "Instagram (@oscar_medya)",
+              url: "https://www.instagram.com/oscar_medya",
+              desc: "Resmi Instagram hesabı."
+            },
+            {
+              title: "Facebook Sayfası",
+              url: "https://www.facebook.com/share/1KW5no4ns4/",
+              desc: "Resmi Facebook paylaşım sayfası."
+            }
+          ]
         }
       ];
 
       // =========================================================
-      // YARDIMCI FONKSİYONLAR
+      // ORTAK YARDIMCI FONKSİYONLAR
       // =========================================================
       function escapeHtml(s) {
         return String(s == null ? "" : s)
@@ -625,6 +912,21 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function decodeBase64Utf8(content) {
+        var clean = String(content || "").replace(/\s/g, "");
+        var bin = atob(clean);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function encodeBase64Utf8(text) {
+        var bytes = new TextEncoder().encode(String(text || ""));
+        var bin = "";
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
       }
 
       function copyToClipboard(text, btn) {
@@ -654,6 +956,7 @@
 
       function showBox(id, msg, type) {
         var box = document.getElementById(id);
+        if (!box) return;
         box.textContent = msg;
         box.className = "status-box " + (type || "info");
       }
@@ -662,27 +965,170 @@
         return (localStorage.getItem("oscar_portal_api_url") || DEFAULT_PORTAL_API).trim();
       }
 
+      function slugify(value) {
+        return String(value || "")
+          .toLocaleLowerCase("tr-TR")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/ı/g, "i")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "m3u-listesi";
+      }
+
+      // =========================================================
+      // ORTAK GİTHUB DEPO VE TOKEN YÖNETİMİ
+      // =========================================================
+      var activeTab = "trials";
+      var selTargetRepo = document.getElementById("selTargetRepo");
+      var inpGhToken = document.getElementById("inpGhToken");
+      var ghSharedBar = document.getElementById("ghSharedBar");
+      var ghTargetHint = document.getElementById("ghTargetHint");
+
+      var savedRepo = localStorage.getItem("oscar_admin_target_repo") || DEFAULT_REPO;
+      if (savedRepo === "oscar1907-fb/OscarMedya-Yayin" || savedRepo === "bkmlojfiloyonetimi-gif/AracMedya-Yayin") {
+        selTargetRepo.value = savedRepo;
+      }
+
+      function getTargetRepoParts() {
+        var full = selTargetRepo.value || DEFAULT_REPO;
+        var parts = full.split("/");
+        return { full: full, owner: parts[0], repo: parts[1] };
+      }
+
+      function getTokenStorageKey(repoFull) {
+        return "oscar_gh_token_" + repoFull;
+      }
+
+      function syncTokenInputForRepo() {
+        var info = getTargetRepoParts();
+        var saved = sessionStorage.getItem(getTokenStorageKey(info.full)) ||
+          sessionStorage.getItem("arac_gh_token") || "";
+        inpGhToken.value = saved;
+        ghTargetHint.innerHTML = "Aktif hedef: <code>" + escapeHtml(info.full) +
+          "</code> • Token yalnızca bu tarayıcı oturumunda tutulur ve GitHub dışına gönderilmez.";
+        document.getElementById("lnkListsFolder").href = "https://github.com/" + info.full + "/tree/" + BRANCH + "/lists";
+      }
+
+      inpGhToken.addEventListener("input", function () {
+        var info = getTargetRepoParts();
+        sessionStorage.setItem(getTokenStorageKey(info.full), inpGhToken.value.trim());
+      });
+
+      document.getElementById("btnClearGhToken").addEventListener("click", function () {
+        var info = getTargetRepoParts();
+        sessionStorage.removeItem(getTokenStorageKey(info.full));
+        sessionStorage.removeItem("arac_gh_token");
+        sessionStorage.removeItem("arac_lists_gh_token");
+        inpGhToken.value = "";
+        showBox(activeTab === "ann" ? "annStatusBox" : activeTab === "m3u" ? "m3uStatusBox" : "kokpitStatusBox",
+          "Kayıtlı GitHub token oturumdan temizlendi.", "info");
+      });
+
+      function ghReadHeaders() {
+        var h = { Accept: "application/vnd.github+json" };
+        var tk = inpGhToken.value.trim();
+        if (tk) h.Authorization = "Bearer " + tk;
+        return h;
+      }
+
+      function ghWriteHeaders() {
+        var tk = inpGhToken.value.trim();
+        if (!tk) {
+          throw new Error("Yayınlamak için yukarıdaki kutuya '" + getTargetRepoParts().full + "' deposuna yazma yetkili GitHub Token girin.");
+        }
+        sessionStorage.setItem(getTokenStorageKey(getTargetRepoParts().full), tk);
+        return {
+          Authorization: "Bearer " + tk,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+      }
+
+      async function ghReadError(res) {
+        var detail = res.statusText || ("HTTP " + res.status);
+        try {
+          var body = await res.json();
+          if (body && body.message) detail = body.message;
+        } catch (_) {}
+        throw new Error(detail);
+      }
+
+      async function ghGetFile(path) {
+        var info = getTargetRepoParts();
+        var url = "https://api.github.com/repos/" + info.full + "/contents/" + path + "?ref=" + BRANCH + "&t=" + Date.now();
+        var res = await fetch(url, { headers: ghReadHeaders(), cache: "no-store" });
+        if (!res.ok) await ghReadError(res);
+        var file = await res.json();
+        return { sha: file.sha, text: decodeBase64Utf8(file.content) };
+      }
+
+      async function ghPutFile(path, textContent, commitMessage, sha) {
+        var info = getTargetRepoParts();
+        var url = "https://api.github.com/repos/" + info.full + "/contents/" + path;
+        var payload = {
+          message: commitMessage,
+          content: encodeBase64Utf8(textContent),
+          branch: BRANCH
+        };
+        if (sha) payload.sha = sha;
+        var res = await fetch(url, {
+          method: "PUT",
+          headers: ghWriteHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) await ghReadError(res);
+        return await res.json();
+      }
+
       // Sekme geçişleri
+      var ghTabs = { ann: true, m3u: true, kokpit: true };
+      var loadedOnce = { ann: false, m3u: false, kokpit: false };
+
+      function reloadActiveGhTab() {
+        if (activeTab === "ann") loadCurrentAnnouncement();
+        else if (activeTab === "m3u") loadM3uAll();
+        else if (activeTab === "kokpit") loadRemoteConfig();
+      }
+
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var target = btn.getAttribute("data-tab");
+          activeTab = btn.getAttribute("data-tab");
           document.querySelectorAll(".tab-btn").forEach(function (b) {
             b.classList.toggle("active", b === btn);
           });
           document.querySelectorAll(".panel").forEach(function (p) {
-            p.classList.toggle("active", p.id === "panel-" + target);
+            p.classList.toggle("active", p.id === "panel-" + activeTab);
           });
+          ghSharedBar.classList.toggle("visible", !!ghTabs[activeTab]);
+          if (ghTabs[activeTab] && !loadedOnce[activeTab]) {
+            loadedOnce[activeTab] = true;
+            reloadActiveGhTab();
+          }
         });
       });
 
+      selTargetRepo.addEventListener("change", function () {
+        localStorage.setItem("oscar_admin_target_repo", selTargetRepo.value);
+        loadedOnce.ann = false;
+        loadedOnce.m3u = false;
+        loadedOnce.kokpit = false;
+        syncTokenInputForRepo();
+        if (ghTabs[activeTab]) {
+          loadedOnce[activeTab] = true;
+          reloadActiveGhTab();
+        }
+      });
+
+      document.getElementById("btnReloadActiveGh").addEventListener("click", reloadActiveGhTab);
+      syncTokenInputForRepo();
+
       // =========================================================
-      // SEKME 1: DENEME TALEPLERİ & ONAY
+      // SEKME 1: DENEME TALEPLERİ & ONAY (PORTAL.GS)
       // =========================================================
       var allItems = [];
       var currentFilter = "BEKLEMEDE";
-
       var pinEl = document.getElementById("inpAdminPin");
       var apiUrlEl = document.getElementById("inpPortalApiUrl");
+
       pinEl.value = sessionStorage.getItem("oscar_admin_pin") || "";
       apiUrlEl.value = getPortalApiUrl();
 
@@ -709,7 +1155,7 @@
         pinEl.value = "";
         allItems = [];
         document.getElementById("trialDashboard").style.display = "none";
-        showBox("trialStatusBox", "Oturum kapatıldı.", "info");
+        showBox("trialStatusBox", "Yönetici oturumu kapatıldı.", "info");
       });
 
       function postPortal(payload) {
@@ -792,8 +1238,8 @@
           var tdMeta = document.createElement("td");
           tdMeta.innerHTML =
             "<div><strong>Tel:</strong> " + escapeHtml(item.phone) + "</div>" +
-            "<div class=\"meta-sub\"><strong>Araç:</strong> " + escapeHtml(item.car) + " • <strong>Kaynak:</strong> " + escapeHtml(item.source) + "</div>" +
-            (item.note ? "<div class=\"meta-sub\">Not: " + escapeHtml(item.note) + "</div>" : "");
+            '<div class="meta-sub"><strong>Araç:</strong> ' + escapeHtml(item.car) + " • <strong>Kaynak:</strong> " + escapeHtml(item.source) + "</div>" +
+            (item.note ? '<div class="meta-sub">Not: ' + escapeHtml(item.note) + "</div>" : "");
 
           var tdStatus = document.createElement("td");
           tdStatus.innerHTML = statusBadgeHtml(item.status);
@@ -845,9 +1291,7 @@
 
         postPortal({ action: "admin_list", pin: pin })
           .then(function (d) {
-            if (!d || !d.ok) {
-              throw new Error((d && d.message) || "Giriş başarısız.");
-            }
+            if (!d || !d.ok) throw new Error((d && d.message) || "Giriş başarısız.");
             allItems = Array.isArray(d.items) ? d.items : [];
             document.getElementById("trialDashboard").style.display = "block";
             updateStats(d.quota);
@@ -902,9 +1346,7 @@
 
       document.getElementById("btnLoadTrials").addEventListener("click", loadTrials);
       document.getElementById("btnRefreshTrials").addEventListener("click", loadTrials);
-      pinEl.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") loadTrials();
-      });
+      pinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") loadTrials(); });
 
       document.getElementById("btnCopyPendingComma").addEventListener("click", function () {
         var pendingEmails = allItems
@@ -914,9 +1356,8 @@
           showBox("trialStatusBox", "Kopyalanacak bekleyen Gmail bulunmuyor.", "info");
           return;
         }
-        var joined = pendingEmails.join(", ");
-        copyToClipboard(joined, this);
-        showBox("trialStatusBox", pendingEmails.length + " adet bekleyen Gmail kopyalandı. Şimdi Play Console -> Kapalı test -> E-posta listeleri içine yapıştırıp Kaydet de.", "ok");
+        copyToClipboard(pendingEmails.join(", "), this);
+        showBox("trialStatusBox", pendingEmails.length + " adet bekleyen Gmail kopyalandı. Play Console -> Kapalı test -> E-posta listeleri içine yapıştırıp Kaydet de.", "ok");
       });
 
       document.getElementById("btnApproveAll").addEventListener("click", function () {
@@ -950,9 +1391,7 @@
       document.getElementById("trialFilterChips").addEventListener("click", function (e) {
         var chip = e.target.closest(".chip");
         if (!chip) return;
-        document.querySelectorAll("#trialFilterChips .chip").forEach(function (c) {
-          c.classList.remove("active");
-        });
+        document.querySelectorAll("#trialFilterChips .chip").forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
         currentFilter = chip.getAttribute("data-filter") || "ALL";
         renderTrialTable();
@@ -961,132 +1400,461 @@
       document.getElementById("inpTrialSearch").addEventListener("input", renderTrialTable);
 
       // =========================================================
-      // SEKME 2: DUYURU YÖNETİMİ (MEVCUT İŞLEV BİREBİR KORUNDU)
+      // SEKME 2: DUYURU YÖNETİMİ (duyuru.json)
       // =========================================================
-      var tokenEl = document.getElementById("ghToken");
-      tokenEl.value = sessionStorage.getItem("arac_gh_token") || "";
-      tokenEl.addEventListener("change", function () {
-        sessionStorage.setItem("arac_gh_token", tokenEl.value.trim());
-      });
+      var annSha = "";
 
-      function loadCurrentAnnouncement() {
-        fetch("duyuru.json?t=" + Date.now())
-          .then(function (res) {
-            if (!res.ok) throw new Error("Okunamadı");
-            return res.json();
-          })
-          .then(function (d) {
-            document.getElementById("chkActive").checked = !!d.aktif;
-            document.getElementById("inpTitle").value = d.baslik || "";
-            document.getElementById("inpMsg").value = d.mesaj || "";
-            document.getElementById("inpBullets").value = (d.yenilikler || []).join("\n");
-            showBox("annStatusBox", "Mevcut duyuru yüklendi.", "ok");
-          })
-          .catch(function (e) {
-            showBox("annStatusBox", "Mevcut duyuru okunamadı: " + e.message, "err");
-          });
+      async function loadCurrentAnnouncement() {
+        showBox("annStatusBox", "Mevcut duyuru okunuyor…", "info");
+        try {
+          var file = await ghGetFile("duyuru.json");
+          annSha = file.sha;
+          var d = JSON.parse(file.text);
+          document.getElementById("chkAnnActive").checked = !!d.aktif;
+          document.getElementById("inpAnnTitle").value = d.baslik || "";
+          document.getElementById("inpAnnMsg").value = d.mesaj || "";
+          document.getElementById("inpAnnBullets").value = Array.isArray(d.yenilikler) ? d.yenilikler.join("\n") : "";
+          showBox("annStatusBox", "Mevcut duyuru yüklendi (" + getTargetRepoParts().full + ").", "ok");
+        } catch (err) {
+          annSha = "";
+          showBox("annStatusBox", "Mevcut duyuru okunamadı (henüz duyuru.json yoksa yayınlayarak oluşturabilirsin): " + err.message, "warn");
+        }
       }
 
-      function publishAnnouncement() {
-        var token = tokenEl.value.trim();
-        if (!token) {
-          showBox("annStatusBox", "Lütfen GitHub Token girin.", "err");
-          return;
+      async function publishAnnouncement() {
+        var btn = document.getElementById("btnPublishAnn");
+        try {
+          ghWriteHeaders();
+          var payload = {
+            id: "ann_" + Date.now(),
+            aktif: document.getElementById("chkAnnActive").checked,
+            baslik: document.getElementById("inpAnnTitle").value.trim() || "Duyuru",
+            mesaj: document.getElementById("inpAnnMsg").value.trim(),
+            yenilikler: document.getElementById("inpAnnBullets").value
+              .split("\n").map(function (s) { return s.trim(); }).filter(Boolean)
+          };
+          btn.disabled = true;
+          showBox("annStatusBox", "Duyuru yayınlanıyor…", "info");
+          var currentSha = annSha;
+          try {
+            var latest = await ghGetFile("duyuru.json");
+            currentSha = latest.sha;
+          } catch (_) {
+            currentSha = undefined;
+          }
+          var saved = await ghPutFile(
+            "duyuru.json",
+            JSON.stringify(payload, null, 2),
+            "Duyuru guncellendi (admin.html)",
+            currentSha
+          );
+          annSha = (saved && saved.content && saved.content.sha) || "";
+          showBox("annStatusBox", "✅ Duyuru " + getTargetRepoParts().full + " deposunda yayınlandı! 1 dakika içinde tüm cihazlarda görünecek.", "ok");
+        } catch (err) {
+          showBox("annStatusBox", "Yayınlama hatası: " + err.message, "err");
+        } finally {
+          btn.disabled = false;
         }
-        sessionStorage.setItem("arac_gh_token", token);
-
-        var payload = {
-          id: "ann_" + Date.now(),
-          aktif: document.getElementById("chkActive").checked,
-          baslik: document.getElementById("inpTitle").value.trim() || "Duyuru",
-          mesaj: document.getElementById("inpMsg").value.trim(),
-          yenilikler: document.getElementById("inpBullets").value
-            .split("\n")
-            .map(function (s) { return s.trim(); })
-            .filter(Boolean)
-        };
-
-        showBox("annStatusBox", "Yayınlanıyor...", "info");
-        var apiUrl = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + FILE_PATH;
-
-        fetch(apiUrl, { headers: { Authorization: "token " + token } })
-          .then(function (getRes) {
-            return getRes.ok ? getRes.json() : {};
-          })
-          .then(function (meta) {
-            var jsonStr = JSON.stringify(payload, null, 2);
-            var contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
-            return fetch(apiUrl, {
-              method: "PUT",
-              headers: {
-                Authorization: "token " + token,
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                message: "Duyuru guncellendi (admin.html)",
-                content: contentB64,
-                sha: meta && meta.sha ? meta.sha : undefined
-              })
-            });
-          })
-          .then(function (putRes) {
-            if (!putRes.ok) {
-              return putRes.json().then(function (err) {
-                throw new Error((err && err.message) || putRes.status);
-              });
-            }
-            showBox("annStatusBox", "✅ Duyuru yayınlandı! 1 dakika içinde tüm cihazlarda görünecek.", "ok");
-          })
-          .catch(function (e) {
-            showBox("annStatusBox", "Hata: " + e.message, "err");
-          });
       }
 
       document.getElementById("btnLoadAnn").addEventListener("click", loadCurrentAnnouncement);
       document.getElementById("btnPublishAnn").addEventListener("click", publishAnnouncement);
-      loadCurrentAnnouncement();
 
       // =========================================================
-      // SEKME 3: TÜM LİNKLERİM
+      // SEKME 3: ORTAK M3U LİSTELERİ (media_catalog.json)
       // =========================================================
-      var linksContainer = document.getElementById("linksContainer");
-      SAVED_LINKS.forEach(function (item) {
-        var row = document.createElement("div");
-        row.className = "link-row";
+      var m3uSources = [];
+      var m3uFiles = [];
+      var catalogSha = "";
+      var catalogRawObj = { version: 1, sources: [] };
 
-        var info = document.createElement("div");
-        info.className = "link-info";
-        info.innerHTML =
-          "<strong>" + escapeHtml(item.title) + "</strong>" +
-          "<code>" + escapeHtml(item.url) + "</code>" +
-          "<span>" + escapeHtml(item.desc) + "</span>";
+      var selM3uFile = document.getElementById("selM3uFile");
+      var m3uSourcesContainer = document.getElementById("m3uSourcesContainer");
+      var m3uRepoMismatchWarn = document.getElementById("m3uRepoMismatchWarn");
 
-        var actions = document.createElement("div");
-        actions.className = "row";
+      function checkM3uRepoMismatch() {
+        var info = getTargetRepoParts();
+        var hasOldRef = info.full === DEFAULT_REPO && m3uSources.some(function (s) {
+          return String(s.url || "").indexOf("bkmlojfiloyonetimi-gif/AracMedya-Yayin") !== -1;
+        });
+        m3uRepoMismatchWarn.style.display = hasOldRef ? "block" : "none";
+      }
 
-        var openA = document.createElement("a");
-        openA.className = "btn btn-primary btn-sm";
-        openA.href = item.url;
-        openA.target = "_blank";
-        openA.rel = "noopener noreferrer";
-        openA.textContent = "🔗 Aç";
-        openA.title = "Bu bağlantıyı yeni sekmede aç";
+      function renderM3uSources() {
+        document.getElementById("m3uCountLabel").textContent = String(m3uSources.length);
+        m3uSourcesContainer.innerHTML = "";
+        if (!m3uSources.length) {
+          m3uSourcesContainer.innerHTML = '<p style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">Henüz ortak kaynak eklenmemiş. Yukarıdan lists/ klasöründeki bir M3U dosyasını seçip ekleyebilirsin.</p>';
+          checkM3uRepoMismatch();
+          return;
+        }
 
-        var cpBtn = document.createElement("button");
-        cpBtn.type = "button";
-        cpBtn.className = "btn btn-secondary btn-sm";
-        cpBtn.textContent = "📋 Kopyala";
-        cpBtn.title = "Bağlantı adresini panoya kopyala";
-        cpBtn.addEventListener("click", function () { copyToClipboard(item.url, cpBtn); });
+        m3uSources.forEach(function (src, index) {
+          var card = document.createElement("div");
+          card.className = "source-card";
 
-        actions.appendChild(openA);
-        actions.appendChild(cpBtn);
-        row.appendChild(info);
-        row.appendChild(actions);
-        linksContainer.appendChild(row);
+          var grid = document.createElement("div");
+          grid.className = "source-grid";
+
+          var nameWrap = document.createElement("div");
+          var nameLbl = document.createElement("label");
+          nameLbl.className = "field-label";
+          nameLbl.textContent = "Liste Adı";
+          var nameInp = document.createElement("input");
+          nameInp.type = "text";
+          nameInp.value = src.name;
+          nameInp.addEventListener("input", function () { m3uSources[index].name = nameInp.value; });
+          nameWrap.append(nameLbl, nameInp);
+
+          var typeWrap = document.createElement("div");
+          var typeLbl = document.createElement("label");
+          typeLbl.className = "field-label";
+          typeLbl.textContent = "Tür";
+          var typeSel = document.createElement("select");
+          [
+            ["live", "Canlı TV"],
+            ["film", "Film"],
+            ["series", "Dizi"],
+            ["radio", "Radyo"]
+          ].forEach(function (pair) {
+            typeSel.add(new Option(pair[1], pair[0]));
+          });
+          typeSel.value = ["live", "film", "series", "radio"].indexOf(src.type) !== -1 ? src.type : "live";
+          typeSel.addEventListener("change", function () { m3uSources[index].type = typeSel.value; });
+          typeWrap.append(typeLbl, typeSel);
+
+          var urlWrap = document.createElement("div");
+          var urlLbl = document.createElement("label");
+          urlLbl.className = "field-label";
+          urlLbl.textContent = "M3U Adresi";
+          var urlInp = document.createElement("input");
+          urlInp.type = "text";
+          urlInp.value = src.url;
+          urlInp.spellcheck = false;
+          urlInp.addEventListener("input", function () {
+            m3uSources[index].url = urlInp.value;
+            checkM3uRepoMismatch();
+          });
+          urlWrap.append(urlLbl, urlInp);
+
+          grid.append(nameWrap, typeWrap, urlWrap);
+
+          var footer = document.createElement("div");
+          footer.className = "source-footer";
+
+          var enLbl = document.createElement("label");
+          enLbl.className = "source-enabled";
+          var enChk = document.createElement("input");
+          enChk.type = "checkbox";
+          enChk.checked = src.enabled === true;
+          enChk.addEventListener("change", function () { m3uSources[index].enabled = enChk.checked; });
+          var enSpan = document.createElement("span");
+          enSpan.textContent = "Etkin (Uygulamalarda göster)";
+          enLbl.append(enChk, enSpan);
+
+          var idCode = document.createElement("code");
+          idCode.className = "source-id";
+          idCode.textContent = "ID: " + src.id;
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "🗑 Katalogdan Kaldır";
+          delBtn.title = "Bu kaynağı listeden çıkar (kalıcı olması için yayınla)";
+          delBtn.addEventListener("click", function () {
+            m3uSources.splice(index, 1);
+            renderM3uSources();
+          });
+
+          footer.append(enLbl, idCode, delBtn);
+          card.append(grid, footer);
+          m3uSourcesContainer.appendChild(card);
+        });
+
+        checkM3uRepoMismatch();
+      }
+
+      async function loadM3uCatalog() {
+        var file = await ghGetFile("media_catalog.json");
+        var parsed = JSON.parse(file.text);
+        if (parsed.version !== 1 || !Array.isArray(parsed.sources)) {
+          throw new Error("media_catalog.json biçimi desteklenmiyor.");
+        }
+        catalogSha = file.sha;
+        catalogRawObj = parsed;
+        m3uSources = parsed.sources.map(function (s) {
+          return Object.assign({}, s, {
+            id: String(s.id || ""),
+            name: String(s.name || ""),
+            type: String(s.type || "live"),
+            url: String(s.url || ""),
+            enabled: s.enabled === true
+          });
+        });
+        renderM3uSources();
+      }
+
+      async function loadM3uListFiles() {
+        selM3uFile.innerHTML = "";
+        selM3uFile.add(new Option("Listeler yükleniyor…", ""));
+        var info = getTargetRepoParts();
+        var url = "https://api.github.com/repos/" + info.full + "/contents/lists?ref=" + BRANCH + "&t=" + Date.now();
+        var res = await fetch(url, { headers: ghReadHeaders(), cache: "no-store" });
+        if (!res.ok) await ghReadError(res);
+        var items = await res.json();
+        m3uFiles = (Array.isArray(items) ? items : []).filter(function (it) {
+          return it.type === "file" && /\.m3u8?$/i.test(it.name);
+        });
+        selM3uFile.innerHTML = "";
+        if (!m3uFiles.length) {
+          selM3uFile.add(new Option("lists/ klasöründe M3U dosyası bulunamadı", ""));
+          return;
+        }
+        selM3uFile.add(new Option("Bir M3U dosyası seçin (" + m3uFiles.length + " dosya)…", ""));
+        m3uFiles.forEach(function (f) { selM3uFile.add(new Option(f.name, f.name)); });
+      }
+
+      async function loadM3uAll() {
+        showBox("m3uStatusBox", "Katalog ve lists/ dosyaları çekiliyor…", "info");
+        var results = await Promise.allSettled([loadM3uCatalog(), loadM3uListFiles()]);
+        var fails = results.filter(function (r) { return r.status === "rejected"; });
+        if (fails.length) {
+          showBox("m3uStatusBox", fails.map(function (f) { return f.reason.message; }).join(" | "), "err");
+        } else {
+          showBox("m3uStatusBox", "Katalog (" + m3uSources.length + " kaynak) ve lists/ (" + m3uFiles.length + " dosya) yüklendi — " + getTargetRepoParts().full, "ok");
+        }
+      }
+
+      document.getElementById("btnAddSelectedM3u").addEventListener("click", function () {
+        var fileName = selM3uFile.value;
+        var file = m3uFiles.find(function (f) { return f.name === fileName; });
+        if (!file) {
+          showBox("m3uStatusBox", "Önce lists/ klasöründen bir M3U dosyası seç.", "err");
+          return;
+        }
+        var info = getTargetRepoParts();
+        var url = "https://raw.githubusercontent.com/" + info.full + "/" + BRANCH + "/lists/" + encodeURIComponent(file.name);
+        if (m3uSources.some(function (s) { return s.url === url; })) {
+          showBox("m3uStatusBox", "Bu M3U dosyası katalogda zaten kayıtlı.", "warn");
+          return;
+        }
+        var cleanName = file.name.replace(/\.m3u8?$/i, "");
+        var baseId = slugify(cleanName);
+        var used = new Set(m3uSources.map(function (s) { return s.id; }));
+        var id = baseId;
+        for (var n = 2; used.has(id); n++) id = baseId + "-" + n;
+
+        var guessType = /dizi|series/i.test(cleanName) ? "series"
+          : /film|sinema|movie/i.test(cleanName) ? "film"
+          : /radyo|radio/i.test(cleanName) ? "radio" : "live";
+
+        m3uSources.push({ id: id, name: cleanName, type: guessType, url: url, enabled: true });
+        renderM3uSources();
+        showBox("m3uStatusBox", "'" + cleanName + "' kataloğa eklendi. Kalıcı olması için 'Kaydet ve Herkese Yayınla' butonuna bas.", "info");
       });
 
-      // Oturumda PIN kayıtlıysa açılışta otomatik yükle
+      document.getElementById("btnAddManualM3u").addEventListener("click", function () {
+        var used = new Set(m3uSources.map(function (s) { return s.id; }));
+        var id = "ozel-liste";
+        for (var n = 2; used.has(id); n++) id = "ozel-liste-" + n;
+        m3uSources.push({ id: id, name: "Yeni Liste", type: "live", url: "https://", enabled: true });
+        renderM3uSources();
+        showBox("m3uStatusBox", "Yeni boş satır eklendi; adını ve M3U linkini doldurup yayınla.", "info");
+      });
+
+      document.getElementById("btnFixM3uUrls").addEventListener("click", function () {
+        var info = getTargetRepoParts();
+        var count = 0;
+        m3uSources = m3uSources.map(function (s) {
+          var nextUrl = String(s.url || "").replace(
+            "https://raw.githubusercontent.com/bkmlojfiloyonetimi-gif/AracMedya-Yayin/main/",
+            "https://raw.githubusercontent.com/" + info.full + "/" + BRANCH + "/"
+          );
+          if (nextUrl !== s.url) count++;
+          return Object.assign({}, s, { url: nextUrl });
+        });
+        renderM3uSources();
+        showBox("m3uStatusBox", count + " kaynağın adresi " + info.full + " deposuna çevrildi. Kalıcı olması için 'Kaydet ve Herkese Yayınla' butonuna bas.", "ok");
+      });
+
+      document.getElementById("btnReloadM3uFiles").addEventListener("click", async function () {
+        try {
+          await loadM3uListFiles();
+          showBox("m3uStatusBox", "lists/ klasöründeki dosyalar yenilendi (" + m3uFiles.length + " dosya).", "ok");
+        } catch (err) {
+          showBox("m3uStatusBox", "Dosyalar alınamadı: " + err.message, "err");
+        }
+      });
+
+      document.getElementById("btnReloadCatalog").addEventListener("click", async function () {
+        try {
+          await loadM3uCatalog();
+          showBox("m3uStatusBox", "Ortak katalog yeniden çekildi (" + m3uSources.length + " kaynak).", "ok");
+        } catch (err) {
+          showBox("m3uStatusBox", "Katalog çekilemedi: " + err.message, "err");
+        }
+      });
+
+      document.getElementById("btnPublishCatalog").addEventListener("click", async function () {
+        var btn = this;
+        try {
+          ghWriteHeaders();
+          var nextSources = m3uSources.map(function (s) {
+            var id = String(s.id || "").trim() || slugify(s.name);
+            var name = String(s.name || "").trim();
+            var type = String(s.type || "live").trim();
+            var url = String(s.url || "").trim();
+            if (!id || !name) throw new Error("Her kaynak için geçerli bir ID ve Liste Adı gerekli.");
+            if (["live", "film", "series", "radio"].indexOf(type) === -1) throw new Error("'" + name + "' için geçersiz tür.");
+            if (!/^https?:\/\//i.test(url)) throw new Error("'" + name + "' için http:// veya https:// ile başlayan geçerli M3U adresi girin.");
+            return Object.assign({}, s, { id: id, name: name, type: type, url: url, enabled: s.enabled === true });
+          });
+
+          var idSet = new Set(nextSources.map(function (s) { return s.id; }));
+          if (idSet.size !== nextSources.length) throw new Error("Kaynak ID'leri benzersiz olmalıdır.");
+
+          btn.disabled = true;
+          showBox("m3uStatusBox", "Ortak M3U kataloğu yayınlanıyor…", "info");
+
+          var latest = await ghGetFile("media_catalog.json");
+          if (catalogSha && latest.sha !== catalogSha) {
+            throw new Error("Katalog siz açtıktan sonra başka yerden değişmiş. Önce 'Mevcut Ayarları Çek' deyip tekrar deneyin.");
+          }
+          var latestParsed = JSON.parse(latest.text);
+          if (latestParsed.version !== 1 || !Array.isArray(latestParsed.sources)) {
+            throw new Error("GitHub'daki media_catalog.json biçimi desteklenmiyor.");
+          }
+
+          var payload = Object.assign({}, latestParsed, { version: 1, sources: nextSources });
+          var saved = await ghPutFile(
+            "media_catalog.json",
+            JSON.stringify(payload, null, 2),
+            "Ortak M3U katalog ayarlari guncellendi (admin.html)",
+            latest.sha
+          );
+
+          catalogSha = (saved && saved.content && saved.content.sha) || "";
+          m3uSources = nextSources;
+          renderM3uSources();
+          showBox("m3uStatusBox", "✅ Katalog " + getTargetRepoParts().full + " deposunda yayınlandı! Uygulamalar listeyi yenilediğinde güncel kaynakları otomatik alır.", "ok");
+        } catch (err) {
+          showBox("m3uStatusBox", "Yayınlama başarısız: " + err.message, "err");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // =========================================================
+      // SEKME 4: ÖZEL KOKPİT & UZAKTAN AYAR (remote_config.json)
+      // =========================================================
+      var remoteCfgSha = "";
+      var remoteCfgObj = {};
+
+      async function loadRemoteConfig() {
+        showBox("kokpitStatusBox", "remote_config.json okunuyor…", "info");
+        try {
+          var file = await ghGetFile("remote_config.json");
+          remoteCfgSha = file.sha;
+          var cfg = JSON.parse(file.text);
+          remoteCfgObj = cfg || {};
+          document.getElementById("inpKokpitUrl").value = cfg.kokpitUrl || "";
+          document.getElementById("inpRemoteAppName").value = cfg.appName || "Oscar";
+          document.getElementById("inpRemoteAdminEmails").value = Array.isArray(cfg.adminEmails) ? cfg.adminEmails.join(", ") : "";
+          document.getElementById("inpRemoteLicenseApi").value = cfg.licenseApiUrl || LICENSE_API_URL;
+          showBox("kokpitStatusBox", "Yayındaki remote_config.json yüklendi (" + getTargetRepoParts().full + ").", "ok");
+        } catch (err) {
+          showBox("kokpitStatusBox", "remote_config.json okunamadı: " + err.message, "err");
+        }
+      }
+
+      document.getElementById("btnLoadRemoteCfg").addEventListener("click", loadRemoteConfig);
+
+      document.getElementById("btnPublishRemoteCfg").addEventListener("click", async function () {
+        var btn = this;
+        try {
+          ghWriteHeaders();
+          var kokpitUrl = document.getElementById("inpKokpitUrl").value.trim();
+          var appName = document.getElementById("inpRemoteAppName").value.trim();
+          var adminEmailsRaw = document.getElementById("inpRemoteAdminEmails").value.trim();
+          var licenseApiUrl = document.getElementById("inpRemoteLicenseApi").value.trim();
+
+          if (!/^https?:\/\//i.test(kokpitUrl)) throw new Error("Geçerli bir HTTP(S) Kokpit bağlantısı girin.");
+          if (licenseApiUrl && !/^https?:\/\//i.test(licenseApiUrl)) throw new Error("Lisans API adresi geçerli bir HTTP(S) bağlantısı olmalıdır.");
+
+          btn.disabled = true;
+          showBox("kokpitStatusBox", "remote_config.json yayınlanıyor…", "info");
+
+          var latest = await ghGetFile("remote_config.json");
+          var baseCfg = JSON.parse(latest.text) || {};
+          var nextCfg = Object.assign({}, baseCfg, { kokpitUrl: kokpitUrl });
+          if (appName) nextCfg.appName = appName;
+          if (licenseApiUrl) nextCfg.licenseApiUrl = licenseApiUrl;
+          if (adminEmailsRaw) {
+            nextCfg.adminEmails = adminEmailsRaw.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+          }
+
+          var saved = await ghPutFile(
+            "remote_config.json",
+            JSON.stringify(nextCfg, null, 2),
+            "remote_config.json guncellendi (admin.html)",
+            latest.sha
+          );
+          remoteCfgSha = (saved && saved.content && saved.content.sha) || "";
+          remoteCfgObj = nextCfg;
+          showBox("kokpitStatusBox", "✅ Özel Kokpit ve uzaktan ayarlar " + getTargetRepoParts().full + " deposunda yayınlandı!", "ok");
+        } catch (err) {
+          showBox("kokpitStatusBox", "Yayınlama başarısız: " + err.message, "err");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // =========================================================
+      // SEKME 5: TÜM LİNKLERİM
+      // =========================================================
+      var linksContainer = document.getElementById("linksContainer");
+      LINK_GROUPS.forEach(function (grp) {
+        var heading = document.createElement("div");
+        heading.className = "link-group-title";
+        heading.textContent = grp.group;
+        linksContainer.appendChild(heading);
+
+        grp.items.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "link-row";
+
+          var info = document.createElement("div");
+          info.className = "link-info";
+          info.innerHTML =
+            "<strong>" + escapeHtml(item.title) + "</strong>" +
+            "<code>" + escapeHtml(item.url) + "</code>" +
+            "<span>" + escapeHtml(item.desc) + "</span>";
+
+          var actions = document.createElement("div");
+          actions.className = "row";
+
+          var openA = document.createElement("a");
+          openA.className = "btn btn-primary btn-sm";
+          openA.href = item.url;
+          openA.target = "_blank";
+          openA.rel = "noopener noreferrer";
+          openA.textContent = "🔗 Aç";
+          openA.title = "Bu bağlantıyı yeni sekmede aç";
+
+          var cpBtn = document.createElement("button");
+          cpBtn.type = "button";
+          cpBtn.className = "btn btn-secondary btn-sm";
+          cpBtn.textContent = "📋 Kopyala";
+          cpBtn.title = "Bağlantıyı panoya kopyala";
+          cpBtn.addEventListener("click", function () { copyToClipboard(item.url, cpBtn); });
+
+          actions.append(openA, cpBtn);
+          row.append(info, actions);
+          linksContainer.appendChild(row);
+        });
+      });
+
+      // PIN oturumda kayıtlıysa açılışta talepleri otomatik çek
       if (pinEl.value.trim()) {
         loadTrials();
       }
